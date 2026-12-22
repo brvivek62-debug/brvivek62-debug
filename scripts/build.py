@@ -18,9 +18,9 @@ TAGLINE = "AI agents, web apps and planning engines"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 
-BG, PANEL, GRID, EDGE = "#0a1531", "#10204a", "#1b3066", "#2b4a8f"
-MUTED, TEXT = "#9db2e0", "#f1f5ff"
-AMBER, SKY, MINT, CORAL = "#ffb84d", "#5ac8fa", "#6fe0b0", "#ff7d72"
+BG, PANEL, GRID, EDGE = "#0c0c0e", "#19191c", "#2b2b30", "#4b4b52"
+MUTED, TEXT = "#a9a9b0", "#f5f3f2"
+RED, SILVER, ROSE, STEEL = "#ff3b3b", "#cfcfd4", "#ff8f85", "#8e8e97"
 
 # ---------- text as outlines ----------
 _fonts = {}
@@ -116,20 +116,20 @@ def hero():
     pts = [(a*S+S/2, r*S+S/2) for a, r in path]; L = length(pts); D = poly(pts)
     gx, gy = pts[-1]; sx, sy = pts[0]
     b += [f'<path d="{D}" fill="none" stroke="{BG}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" class="r"/>',
-          f'<path d="{D}" fill="none" stroke="{AMBER}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" class="r"/>',
-          f'<circle cx="{sx}" cy="{sy}" r="6" fill="{BG}" stroke="{AMBER}" stroke-width="3.5"/>',
-          f'<circle cx="{gx}" cy="{gy}" r="7" fill="none" stroke="{AMBER}" stroke-width="2.5" class="p"/>',
-          f'<circle cx="{gx}" cy="{gy}" r="7" fill="{AMBER}"/>',
-          f'<g class="v"><circle r="14" fill="{AMBER}" opacity=".25"/><circle r="6.5" fill="#fff"/></g>',
+          f'<path d="{D}" fill="none" stroke="{RED}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" class="r"/>',
+          f'<circle cx="{sx}" cy="{sy}" r="6" fill="{BG}" stroke="{RED}" stroke-width="3.5"/>',
+          f'<circle cx="{gx}" cy="{gy}" r="7" fill="none" stroke="{RED}" stroke-width="2.5" class="p"/>',
+          f'<circle cx="{gx}" cy="{gy}" r="7" fill="{RED}"/>',
+          f'<g class="v"><circle r="14" fill="{RED}" opacity=".25"/><circle r="6.5" fill="#fff"/></g>',
           f'<rect y="{R*S}" width="{C*S}" height="66" fill="{PANEL}"/>',
           text(TAGLINE, 26, R*S+41, 23, TEXT, "b"),
           text(f"{len(dist):,} cells searched", C*S-26, R*S+29, 14, MUTED, "c", "end"),
-          text(f"{len(path)-1} step route", C*S-26, R*S+49, 14, AMBER, "c", "end")]
+          text(f"{len(path)-1} step route", C*S-26, R*S+49, 14, RED, "c", "end")]
     css = f"""
-.w{{fill:#1d3673;animation:w {T}s linear infinite both}}
-@keyframes w{{0%{{fill:#0e1c40}}1.2%{{fill:#5ac8fa}}7%{{fill:#1d3673}}82%{{fill:#1d3673}}86%,100%{{fill:#0e1c40}}}}
+.w{{fill:#222226;animation:w {T}s linear infinite both}}
+@keyframes w{{0%{{fill:#131316}}1.2%{{fill:#ff3b3b}}7%{{fill:#222226}}82%{{fill:#222226}}86%,100%{{fill:#131316}}}}
 .l{{fill:{TEXT};animation:l {T}s linear infinite both}}
-@keyframes l{{0%{{fill:#4a6fbd}}2%{{fill:#fff}}6%,82%{{fill:{TEXT}}}86%,100%{{fill:#4a6fbd}}}}
+@keyframes l{{0%{{fill:#6d6d75}}2%{{fill:#fff}}6%,82%{{fill:{TEXT}}}86%,100%{{fill:#6d6d75}}}}
 .r{{stroke-dasharray:{L:.0f};animation:r {T}s cubic-bezier(.5,0,.3,1) infinite}}
 @keyframes r{{0%,31%{{stroke-dashoffset:{L:.0f};opacity:1}}58%,80%{{stroke-dashoffset:0;opacity:1}}84%{{stroke-dashoffset:0;opacity:0}}100%{{stroke-dashoffset:{L:.0f};opacity:0}}}}
 .v{{offset-path:path('{D}');offset-rotate:0deg;offset-distance:100%;animation:v {T}s cubic-bezier(.5,0,.3,1) infinite}}
@@ -143,10 +143,10 @@ def meridian():
     W, H, X = 864, 236, 560
     b = [text("Meridian", 28, 62, 40, TEXT, "x"),
          text("The spending line an", 28, 98, 19, MUTED), text("AI agent can't cross", 28, 122, 19, MUTED),
-         text("Rust  NEAR  Next.js", 28, 206, 15, AMBER, "c")]
-    lanes = [("paid-api.testnet", "allowed vendor", "PAID", MINT, "a"),
-             ("attacker.testnet", "not on the allowlist", "BLOCKED", CORAL, "x"),
-             ("over the threshold", "waits for the owner", "APPROVED", AMBER, "q")]
+         text("Rust  NEAR  Next.js", 28, 206, 15, RED, "c")]
+    lanes = [("paid-api.testnet", "allowed vendor", "PAID", SILVER, "a"),
+             ("attacker.testnet", "not on the allowlist", "BLOCKED", RED, "x"),
+             ("over the threshold", "waits for the owner", "APPROVED", STEEL, "q")]
     css = ""
     for i, (t, sub, verdict, col, c) in enumerate(lanes):
         y = 44 + i*74
@@ -154,9 +154,9 @@ def meridian():
               text(t, 304, y-15, 15, TEXT, "c"), text(sub, 304, y+24, 14, MUTED),
               text(verdict, 836, y-15, 16, col, "b", "end", f'class="t {c}t"'),
               f'<g class="{c}"><circle r="11" fill="{col}"/><circle r="6" fill="none" stroke="{BG}" stroke-width="2"/></g>']
-    b += [f'<path d="M{X} 0V{H}" stroke="{AMBER}" stroke-width="4"/>',
-          f'<path d="M{X} 98V138" stroke="{CORAL}" stroke-width="10" stroke-linecap="round" class="hit"/>',
-          f'<circle cx="{X}" cy="118" r="10" fill="none" stroke="{CORAL}" stroke-width="3" class="boom"/>']
+    b += [f'<path d="M{X} 0V{H}" stroke="{RED}" stroke-width="4"/>',
+          f'<path d="M{X} 98V138" stroke="{RED}" stroke-width="10" stroke-linecap="round" class="hit"/>',
+          f'<circle cx="{X}" cy="118" r="10" fill="none" stroke="{RED}" stroke-width="3" class="boom"/>']
     P = lambda x, i: f"transform:translate({x}px,{44+i*74}px)"
     css = f"""
 .a{{{P(822,0)};animation:a 7s ease-in-out infinite}}@keyframes a{{0%{{{P(314,0)};opacity:0}}5%{{{P(314,0)};opacity:1}}38%,90%{{{P(822,0)};opacity:1}}96%,100%{{{P(822,0)};opacity:0}}}}
@@ -176,22 +176,22 @@ def skillsetu():
     x0, x1, deck = 340, 780, 160
     b = [text("SkillSetu", 28, 62, 40, TEXT, "x"),
          text("A bridge from where a", 28, 98, 19, MUTED), text("student is to the career", 28, 122, 19, MUTED),
-         text("they want", 28, 146, 19, MUTED), text("Gemini  Next.js", 28, 206, 15, SKY, "c"),
+         text("they want", 28, 146, 19, MUTED), text("Gemini  Next.js", 28, 206, 15, SILVER, "c"),
          f'<path d="M290 {H}V{deck+5}H{x0}L{x0+14} {H}Z" fill="{EDGE}"/><path d="M{W} {H}V{deck+5}H{x1}L{x1-14} {H}Z" fill="{EDGE}"/>']
     n, step = 12, (x1-x0)/12
     arch = lambda x: deck - 104*(1-((x-(x0+x1)/2)/((x1-x0)/2))**2)
     A = f"M{x0} {deck}Q{(x0+x1)/2} {deck-208} {x1} {deck}"
-    b.append(f'<path d="{A}" fill="none" stroke="{SKY}" stroke-width="5" pathLength="100" class="arch"/>')
+    b.append(f'<path d="{A}" fill="none" stroke="{SILVER}" stroke-width="5" pathLength="100" class="arch"/>')
     at = lambda i: 5 + i*3.8
     for i in range(n):
         x = x0 + i*step
         b.append(f'<g class="s s{i}"><rect x="{x+1.5:.1f}" y="{deck}" width="{step-3:.1f}" height="9" rx="2" fill="{TEXT}"/>'
-                 + (f'<path d="M{x:.1f} {deck}V{arch(x):.1f}" stroke="{SKY}" stroke-width="2"/>' if i else "") + "</g>")
+                 + (f'<path d="M{x:.1f} {deck}V{arch(x):.1f}" stroke="{SILVER}" stroke-width="2"/>' if i else "") + "</g>")
     for i, lab in ((2, "week 3"), (5, "week 6"), (8, "week 9")):
         b.append(text(lab, x0+(i+.5)*step, deck+34, 14, MUTED, "c", "middle", f'class="s s{i}"'))
     b += [text("today", 296, deck+30, 16, TEXT, "b"), text("career", W-24, deck+30, 16, TEXT, "b", "end"),
-          f'<g class="flag"><path d="M822 {deck+5}V{deck-46}" stroke="{TEXT}" stroke-width="3"/><path d="M822 {deck-46}l26 9l-26 9z" fill="{AMBER}"/></g>',
-          f'<g class="walk"><circle r="8" fill="{AMBER}"/></g>']
+          f'<g class="flag"><path d="M822 {deck+5}V{deck-46}" stroke="{TEXT}" stroke-width="3"/><path d="M822 {deck-46}l26 9l-26 9z" fill="{RED}"/></g>',
+          f'<g class="walk"><circle r="8" fill="{RED}"/></g>']
     css = f"""
 .arch{{stroke-dasharray:100;animation:arch {T}s ease-in-out infinite}}@keyframes arch{{0%{{stroke-dashoffset:100;opacity:1}}50%,92%{{stroke-dashoffset:0;opacity:1}}97%,100%{{stroke-dashoffset:0;opacity:0}}}}
 .s{{animation:{T}s ease-out infinite}}
@@ -221,8 +221,8 @@ def parking():
     _, prev = bfs((0, 1), roads)
     pts = [(cx(c), cy(r)) for c, r in route(prev, slot)]; D = poly(pts); L = length(pts)
     sx, sy = ox+slot[0]*S+3, oy+slot[1]*S+3
-    b += [f'<rect x="{sx}" y="{sy}" width="{S-6}" height="{S-6}" rx="4" fill="{MINT}" class="g"/>',
-          f'<path d="{D}" fill="none" stroke="{MINT}" stroke-width="3" stroke-linejoin="round" class="r"/>',
+    b += [f'<rect x="{sx}" y="{sy}" width="{S-6}" height="{S-6}" rx="4" fill="{RED}" class="g"/>',
+          f'<path d="{D}" fill="none" stroke="{RED}" stroke-width="3" stroke-linejoin="round" class="r"/>',
           f'<g class="v"><rect x="-10" y="-6.5" width="20" height="13" rx="4" fill="#fff"/><rect x="2" y="-4.5" width="4" height="9" rx="1" fill="{BG}"/></g>']
     css = f"""
 .r{{stroke-dasharray:{L:.0f};animation:r {T}s ease-in-out infinite}}@keyframes r{{0%,3%{{stroke-dashoffset:{L:.0f};opacity:1}}25%,88%{{stroke-dashoffset:0;opacity:1}}94%,100%{{stroke-dashoffset:0;opacity:0}}}}
@@ -240,15 +240,15 @@ def supply():
     A = [(x0+i*dx, y) for i, y in enumerate(bal[:9])]
     bad = A[-1:] + [(x0+9*dx, 242), (x0+10*dx, 250), (x0+11*dx, 254), (x1, 256)]
     good = A[-2:-1] + [(x0+8*dx, 172), (x0+9*dx, 146), (x0+10*dx, 158), (x0+11*dx, 138), (x1, 148)]
-    b += [f'<rect x="{x0}" y="{safe}" width="{x1-x0}" height="{base-safe}" fill="{CORAL}" opacity=".12"/>',
+    b += [f'<rect x="{x0}" y="{safe}" width="{x1-x0}" height="{base-safe}" fill="{RED}" opacity=".12"/>',
           f'<path d="M{x0} {base}H{x1}" stroke="{EDGE}" stroke-width="2"/>',
-          f'<path d="M{x0} {safe}H{x1}" stroke="{CORAL}" stroke-width="2" stroke-dasharray="6 5"/>',
-          text("safety stock", x0+6, safe+20, 14, CORAL, "c"),
+          f'<path d="M{x0} {safe}H{x1}" stroke="{RED}" stroke-width="2" stroke-dasharray="6 5"/>',
+          text("safety stock", x0+6, safe+20, 14, RED, "c"),
           f'<path d="{poly(A)}" pathLength="100" class="a" fill="none" stroke="{TEXT}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
-          f'<path d="{poly(bad)}" pathLength="100" class="b" fill="none" stroke="{CORAL}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
-          f'<path d="{poly(good)}" pathLength="100" class="d" fill="none" stroke="{MINT}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
-          f'<circle cx="{A[7][0]:.1f}" cy="{A[7][1]}" r="7" fill="{BG}" stroke="{AMBER}" stroke-width="4" class="k"/>',
-          text("expedite order", A[7][0]+14, 122, 14, MINT, "c", "start", 'class="e"')]
+          f'<path d="{poly(bad)}" pathLength="100" class="b" fill="none" stroke="{RED}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
+          f'<path d="{poly(good)}" pathLength="100" class="d" fill="none" stroke="{SILVER}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
+          f'<circle cx="{A[7][0]:.1f}" cy="{A[7][1]}" r="7" fill="{BG}" stroke="{TEXT}" stroke-width="4" class="k"/>',
+          text("expedite order", A[7][0]+14, 122, 14, SILVER, "c", "start", 'class="e"')]
     css = f"""
 .a,.b,.d{{stroke-dasharray:100 200}}
 .a{{animation:a {T}s linear infinite}}@keyframes a{{0%{{stroke-dashoffset:100;opacity:1}}30%,92%{{stroke-dashoffset:0;opacity:1}}97%,100%{{stroke-dashoffset:0;opacity:0}}}}
@@ -264,10 +264,10 @@ def stack():
     TR = 206
     trunk = [("TypeScript", 316), ("Next.js", 430), ("React", 530), ("Tailwind", 630)]
     lines = {
-        "Meridian": (AMBER, [(40,128),(196,128),(268,TR-5),(652,TR-5),(728,128),(824,128)]),
-        "SkillSetu": (SKY, [(40,286),(196,286),(268,TR+5),(652,TR+5),(728,286),(824,286)]),
-        "Supply Planning": (CORAL, [(200,58),(824,58)]),
-        "Smart Parking": (MINT, [(200,362),(630,362)]),
+        "Meridian": (RED, [(40,128),(196,128),(268,TR-5),(652,TR-5),(728,128),(824,128)]),
+        "SkillSetu": (SILVER, [(40,286),(196,286),(268,TR+5),(652,TR+5),(728,286),(824,286)]),
+        "Supply Planning": (ROSE, [(200,58),(824,58)]),
+        "Smart Parking": (STEEL, [(200,362),(630,362)]),
     }
     b, css = [], ""
     for x in (316, 630):  # walking transfers between related stations
@@ -282,17 +282,17 @@ def stack():
     for n, x in trunk:
         b.append(f'<rect x="{x-8}" y="{TR-14}" width="16" height="28" rx="8" fill="{BG}" stroke="{TEXT}" stroke-width="3.5"/>')
         b.append(text(n, x, TR-25, 16, TEXT, "b", "middle"))
-    for n, x in (("Rust", 60), ("NEAR", 166)): st(n, x, 128, AMBER, False)
-    st("OpenAI SDK", 772, 128, AMBER, False)
-    for n, x in (("Gemini", 66), ("Zod", 166)): st(n, x, 286, SKY, True)
-    for n, x in (("Motion", 738), ("Recharts", 808)): st(n, x, 286, SKY, False)
-    for n, x in (("Python", 316), ("NumPy", 440), ("pandas", 564), ("PyArrow", 688), ("pytest", 806)): st(n, x, 58, CORAL, False)
-    for n, x in (("JavaScript", 316), ("HTML", 473), ("CSS", 630)): st(n, x, 362, MINT, False)
+    for n, x in (("Rust", 60), ("NEAR", 166)): st(n, x, 128, RED, False)
+    st("OpenAI SDK", 772, 128, RED, False)
+    for n, x in (("Gemini", 66), ("Zod", 166)): st(n, x, 286, SILVER, True)
+    for n, x in (("Motion", 738), ("Recharts", 808)): st(n, x, 286, SILVER, False)
+    for n, x in (("Python", 316), ("NumPy", 440), ("pandas", 564), ("PyArrow", 688), ("pytest", 806)): st(n, x, 58, ROSE, False)
+    for n, x in (("JavaScript", 316), ("HTML", 473), ("CSS", 630)): st(n, x, 362, STEEL, False)
     def pill(n, x, y, col, ):
         w = width(n, 16, "b") + 24
         b.append(f'<rect x="{x}" y="{y-15}" width="{w:.1f}" height="28" rx="6" fill="{col}"/>'); b.append(text(n, x+12, y+5, 16, BG, "b"))
-    pill("Meridian", 28, 88, AMBER); pill("SkillSetu", 28, 330, SKY)
-    pill("Supply Planning", 134, 58, CORAL); pill("Smart Parking", 150, 362, MINT)
+    pill("Meridian", 28, 88, RED); pill("SkillSetu", 28, 330, SILVER)
+    pill("Supply Planning", 134, 58, ROSE); pill("Smart Parking", 150, 362, STEEL)
     for i in range(4):
         b.append(f'<g class="t{i}"><rect x="-17" y="-6.5" width="34" height="13" rx="5" fill="#fff"/><path d="M-10 0h4M-2 0h4M6 0h4" stroke="{BG}" stroke-width="4"/></g>')
     css += """.ln{stroke-dasharray:100;animation:ln 2.2s ease-in-out both}@keyframes ln{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
@@ -333,7 +333,7 @@ def activity(data):
         d += dt.timedelta(days=1)
     b.append(f'<path fill="{PANEL}" d="{"".join(empty)}"/>')
     x = 24
-    for n, lab, col in ((data["total"], data["label"], AMBER), (data["repos"], "public repos", SKY), (best, "day best streak", MINT)):
+    for n, lab, col in ((data["total"], data["label"], RED), (data["repos"], "public repos", SILVER), (best, "day best streak", STEEL)):
         b.append(text(str(n), x, 52, 36, col, "x")); x += width(str(n), 36, "x") + 9
         b.append(text(lab, x, 52, 17, TEXT)); x += width(lab, 17) + 34
     css = ""
@@ -347,11 +347,11 @@ def activity(data):
         for p, q in zip(pts, pts[1:]): acc += length([p, q]); at[q] = acc
         for x, y, v in act:
             t = at[(x+6.2, y+6.2)] / L
-            col = ["#31549f", "#3f7fd0", SKY, "#c4ecff"][min(3, int(4*(v-1)/max(top, 1)))]
+            col = ["#6e1a1d", "#a82327", RED, "#ff9a90"][min(3, int(4*(v-1)/max(top, 1)))]
             b.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="12.4" height="12.4" fill="{col}" class="d" style="animation-delay:{t*T*.6:.2f}s"/>')
-        b.append(f'<g class="v"><circle r="11" fill="{AMBER}" opacity=".3"/><circle r="5.5" fill="{AMBER}"/></g>')
+        b.append(f'<g class="v"><circle r="11" fill="{TEXT}" opacity=".3"/><circle r="5.5" fill="{TEXT}"/></g>')
         css = f"""
-.d{{transform-box:fill-box;transform-origin:center;animation:d {T}s ease-out infinite both}}@keyframes d{{0%{{fill:{EDGE};opacity:.45;transform:none}}2%{{fill:{AMBER};opacity:1;transform:scale(1.7)}}7%,60%{{opacity:1;transform:none}}100%{{opacity:1}}}}
+.d{{transform-box:fill-box;transform-origin:center;animation:d {T}s ease-out infinite both}}@keyframes d{{0%{{fill:{EDGE};opacity:.45;transform:none}}2%{{fill:{TEXT};opacity:1;transform:scale(1.7)}}7%,60%{{opacity:1;transform:none}}100%{{opacity:1}}}}
 .v{{offset-path:path('{D}');offset-rotate:0deg;offset-distance:100%;animation:v {T}s linear infinite}}@keyframes v{{0%{{offset-distance:0%;opacity:1}}60%,90%{{offset-distance:100%;opacity:1}}96%,100%{{offset-distance:100%;opacity:0}}}}"""
     save("activity.svg", W, H, f'{data["total"]} {data["label"]}', css, "".join(b))
 
