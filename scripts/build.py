@@ -16,7 +16,7 @@ USER = "brvivek62-debug"
 NAME = "VIVEK"
 TAGLINE = "AI agents, web apps and planning engines"
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets"
+OUT = ROOT / "panels"
 
 BG, PANEL, GRID, EDGE = "#0c0c0e", "#19191c", "#2b2b30", "#4b4b52"
 MUTED, TEXT = "#a9a9b0", "#f5f3f2"
